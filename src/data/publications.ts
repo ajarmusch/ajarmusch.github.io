@@ -115,6 +115,43 @@ const publicationsFromJson: Publication[] = (publicationsFromNotion as any[]).ma
 // Hardcoded fallback list — used when publications.json is empty.
 const publicationsHardcoded: Publication[] = [
   {
+    title: "Microbenchmarking NVIDIA's Blackwell Architecture: An in-depth Architectural Analysis",
+    shortTitle: "Blackwell B200 Microbenchmarking",
+    authors: ["Aaron Jarmusch", "Sunita Chandrasekaran"],
+    year: 2026,
+    month: "May",
+    venue: "IEEE International Parallel and Distributed Processing Symposium (IPDPS 2026)",
+    venueShort: "IPDPS 2026",
+    type: "conference",
+    status: "accepted",
+    doi: "10.48550/arXiv.2512.02189",
+    arxivId: "2512.02189",
+    url: "https://arxiv.org/abs/2512.02189",
+    pdfUrl: "https://arxiv.org/pdf/2512.02189",
+    slidesUrl: "/slides/blackwell-ipdps-2026.pdf",
+    // Accepted & presented at IPDPS 2026 (New Orleans, May 25-29, 2026). The IEEE Xplore
+    // proceedings are not published yet — once they are, fill in doi/url/pages on
+    // printPublication below; until then the page falls back to the arXiv preprint links.
+    printPublication: {
+      venue: "IEEE International Parallel and Distributed Processing Symposium (IPDPS 2026)",
+      year: 2026,
+      month: "May"
+    },
+    preprintPublication: {
+      venue: "arXiv preprint",
+      arxivId: "2512.02189",
+      doi: "10.48550/arXiv.2512.02189",
+      url: "https://arxiv.org/abs/2512.02189",
+      pdfUrl: "https://arxiv.org/pdf/2512.02189"
+    },
+    abstract: "NVIDIA Blackwell (B200) introduces significant architectural advances, including fifth-generation tensor cores, tensor memory (TMEM), a decompression engine (DE), and a dual-chip design; however, systematic methodologies for quantifying these improvements lag behind hardware development cycles. We contribute an open-source microbenchmark suite that provides practical insights into optimizing workloads to fully utilize the rich feature sets of modern GPU architectures, enabling application developers to make informed architectural decisions and guiding future GPU design.",
+    keywords: ["GPU Architecture", "NVIDIA Blackwell", "B200", "Microbenchmarks", "Tensor Cores", "Performance Analysis"],
+    bibtexKey: "jarmusch2026blackwellb200",
+    researchTags: ["gpu-architecture", "performance-analysis"],
+    primaryProject: "gpu-architecture",
+    featured: true
+  },
+  {
     title: "Execution-Centric Characterization of FP8 Matrix Cores, Asynchronous Execution, and Structured Sparsity on AMD MI300A",
     shortTitle: "MI300A FP8 & Structured Sparsity",
     authors: ["Aaron Jarmusch", "Connor Vitz", "Sunita Chandrasekaran"],
@@ -156,7 +193,6 @@ const publicationsHardcoded: Publication[] = [
     arxivId: "2507.10789",
     url: "https://ieeexplore.ieee.org/document/11459272",
     pdfUrl: "https://arxiv.org/pdf/2507.10789",
-    slidesUrl: "/slides/blackwell-ipdps-2026.pdf",
     pages: "309-310",
     publisher: "IEEE",
     note: 'Poster published at the HiPC 2025 Workshops (HiPCW); the full paper is available as a preprint on <a class="cactus-link" href="https://arxiv.org/abs/2507.10789" target="_blank" rel="noopener noreferrer">arXiv</a>.',
