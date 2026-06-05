@@ -72,10 +72,23 @@ const years = Object.keys(pubsByYear).map(Number).sort((a, b) => b - a);
 													<span class="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded text-xs">{pub.award}</span>
 												)}
 											</div>
+											{pub.note && (
+												<p class="text-xs italic text-gray-500 dark:text-gray-400" set:html={pub.note}></p>
+											)}
 											<div class="flex flex-wrap gap-2 pt-1 text-xs">
 												{(pub.preprintPublication?.pdfUrl || displayPub.pdfUrl || pub.pdfUrl) && (
 													<a href={pub.preprintPublication?.pdfUrl || displayPub.pdfUrl || pub.pdfUrl} class="inline-flex items-center gap-1 px-2 py-1 bg-red-100 text-red-800 rounded hover:bg-red-200" target="_blank" rel="noopener noreferrer">
 														<Icon name="mdi:file-pdf-box" class="h-3.5 w-3.5" /> PDF
+													</a>
+												)}
+												{pub.slidesUrl && (
+													<a href={pub.slidesUrl} class="inline-flex items-center gap-1 px-2 py-1 bg-indigo-100 text-indigo-800 rounded hover:bg-indigo-200" target="_blank" rel="noopener noreferrer">
+														<Icon name="mdi:presentation" class="h-3.5 w-3.5" /> Slides
+													</a>
+												)}
+												{pub.posterUrl && (
+													<a href={pub.posterUrl} class="inline-flex items-center gap-1 px-2 py-1 bg-teal-100 text-teal-800 rounded hover:bg-teal-200" target="_blank" rel="noopener noreferrer">
+														<Icon name="mdi:billboard" class="h-3.5 w-3.5" /> Poster
 													</a>
 												)}
 												{displayPub.doi && (

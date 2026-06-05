@@ -27,6 +27,8 @@ export interface Publication {
   arxivId?: string;
   url: string;
   pdfUrl?: string;
+  slidesUrl?: string; // Presentation slides (e.g. conference talk deck)
+  posterUrl?: string; // Conference poster PDF
   codeUrl?: string;
   dataUrl?: string;
   
@@ -68,6 +70,7 @@ export interface Publication {
   // Display Options
   featured?: boolean;
   award?: string;
+  note?: string; // Optional free-form note shown under the venue line; supports inline HTML
 }
 
 // Adapter: convert Notion-shaped JSON entries → Publication interface.
@@ -86,6 +89,8 @@ function adaptNotionPublication(p: any): Publication {
     arxivId: p.arxivId,
     url: p.url ?? "",
     pdfUrl: p.pdfUrl,
+    slidesUrl: p.slidesUrl,
+    posterUrl: p.posterUrl,
     codeUrl: p.codeUrl,
     dataUrl: undefined,
     printPublication: p.printPublication,
@@ -101,6 +106,7 @@ function adaptNotionPublication(p: any): Publication {
     primaryProject: p.primaryProject,
     featured: p.featured ?? true,
     award: p.award,
+    note: p.note,
   };
 }
 
@@ -110,6 +116,43 @@ const publicationsFromJson: Publication[] = (publicationsFromNotion as any[]).ma
 
 // Hardcoded fallback list — used when publications.json is empty.
 const publicationsHardcoded: Publication[] = [
+  {
+    title: "Microbenchmarking NVIDIA's Blackwell Architecture: An in-depth Architectural Analysis",
+    shortTitle: "Blackwell B200 Microbenchmarking",
+    authors: ["Aaron Jarmusch", "Sunita Chandrasekaran"],
+    year: 2026,
+    month: "May",
+    venue: "IEEE International Parallel and Distributed Processing Symposium (IPDPS 2026)",
+    venueShort: "IPDPS 2026",
+    type: "conference",
+    status: "accepted",
+    doi: "10.48550/arXiv.2512.02189",
+    arxivId: "2512.02189",
+    url: "https://arxiv.org/abs/2512.02189",
+    pdfUrl: "https://arxiv.org/pdf/2512.02189",
+    slidesUrl: "/slides/blackwell-ipdps-2026.pdf",
+    // Accepted & presented at IPDPS 2026 (New Orleans, May 25-29, 2026). The IEEE Xplore
+    // proceedings are not published yet — once they are, fill in doi/url/pages on
+    // printPublication below; until then the page falls back to the arXiv preprint links.
+    printPublication: {
+      venue: "IEEE International Parallel and Distributed Processing Symposium (IPDPS 2026)",
+      year: 2026,
+      month: "May"
+    },
+    preprintPublication: {
+      venue: "arXiv preprint",
+      arxivId: "2512.02189",
+      doi: "10.48550/arXiv.2512.02189",
+      url: "https://arxiv.org/abs/2512.02189",
+      pdfUrl: "https://arxiv.org/pdf/2512.02189"
+    },
+    abstract: "NVIDIA Blackwell (B200) introduces significant architectural advances, including fifth-generation tensor cores, tensor memory (TMEM), a decompression engine (DE), and a dual-chip design; however, systematic methodologies for quantifying these improvements lag behind hardware development cycles. We contribute an open-source microbenchmark suite that provides practical insights into optimizing workloads to fully utilize the rich feature sets of modern GPU architectures, enabling application developers to make informed architectural decisions and guiding future GPU design.",
+    keywords: ["GPU Architecture", "NVIDIA Blackwell", "B200", "Microbenchmarks", "Tensor Cores", "Performance Analysis"],
+    bibtexKey: "jarmusch2026blackwellb200",
+    researchTags: ["gpu-architecture", "performance-analysis"],
+    primaryProject: "gpu-architecture",
+    featured: true
+  },
   {
     title: "Execution-Centric Characterization of FP8 Matrix Cores, Asynchronous Execution, and Structured Sparsity on AMD MI300A",
     shortTitle: "MI300A FP8 & Structured Sparsity",
@@ -139,24 +182,38 @@ const publicationsHardcoded: Publication[] = [
     featured: true
   },
   {
-    title: "Dissecting the NVIDIA Blackwell Architecture with Microbenchmarks",
-    shortTitle: "Blackwell Architecture Analysis",
+    title: "Dissecting the NVIDIA RTX Blackwell Architecture with Microbenchmarks",
+    shortTitle: "RTX Blackwell Architecture Analysis",
     authors: ["Aaron Jarmusch", "Nathan Graddon", "Sunita Chandrasekaran"],
     year: 2025,
-    month: "July",
-    venue: "arXiv preprint",
-    venueShort: "arXiv",
-    type: "preprint",
-    status: "preprint",
-    doi: "10.48550/arXiv.2507.10789",
+    month: "December",
+    venue: "2025 IEEE 32nd International Conference on High Performance Computing, Data and Analytics Workshop (HiPCW)",
+    venueShort: "HiPCW 2025",
+    type: "poster",
+    status: "published",
+    doi: "10.1109/HiPCW66559.2025.00109",
     arxivId: "2507.10789",
-    url: "https://doi.org/10.48550/arXiv.2507.10789",
+    url: "https://ieeexplore.ieee.org/document/11459272",
     pdfUrl: "https://arxiv.org/pdf/2507.10789",
+    posterUrl: "/posters/hipc-2025-rtx-blackwell.pdf",
+    pages: "309-310",
+    publisher: "IEEE",
+    note: 'Poster published at the HiPC 2025 Workshops (HiPCW); the full paper is available as a preprint on <a class="cactus-link" href="https://arxiv.org/abs/2507.10789" target="_blank" rel="noopener noreferrer">arXiv</a>.',
+    // Archival publication is the 2-page HiPCW 2025 poster (IEEE Xplore doc 11459272).
+    // The full paper was not accepted as an archival paper and lives as a preprint on arXiv.
+    printPublication: {
+      venue: "2025 IEEE 32nd International Conference on High Performance Computing, Data and Analytics Workshop (HiPCW)",
+      year: 2025,
+      month: "December",
+      doi: "10.1109/HiPCW66559.2025.00109",
+      url: "https://ieeexplore.ieee.org/document/11459272",
+      pages: "309-310"
+    },
     preprintPublication: {
-      venue: "arXiv preprint",
+      venue: "arXiv preprint (full paper)",
       arxivId: "2507.10789",
       doi: "10.48550/arXiv.2507.10789",
-      url: "https://doi.org/10.48550/arXiv.2507.10789",
+      url: "https://arxiv.org/abs/2507.10789",
       pdfUrl: "https://arxiv.org/pdf/2507.10789"
     },
     abstract: "This paper presents a microarchitectural analysis of the modern NVIDIA Blackwell architecture by studying GPU performance features with thought through microbenchmarks. We unveil key subsystems, including the memory hierarchy, SM execution pipelines, and the SM sub-core units, including the 5th generation tensor cores supporting FP4 and FP6 precisions. We compare the Blackwell architecture with the previous Hopper architecture using the GeForce RTX 5080 and H100 PCIe, respectively, presenting both generational improvements and performance regressions.",
