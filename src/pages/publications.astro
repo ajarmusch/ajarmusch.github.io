@@ -86,6 +86,11 @@ const years = Object.keys(pubsByYear).map(Number).sort((a, b) => b - a);
 														<Icon name="mdi:presentation" class="h-3.5 w-3.5" /> Slides
 													</a>
 												)}
+												{pub.posterUrl && (
+													<a href={pub.posterUrl} class="inline-flex items-center gap-1 px-2 py-1 bg-teal-100 text-teal-800 rounded hover:bg-teal-200" target="_blank" rel="noopener noreferrer">
+														<Icon name="mdi:billboard" class="h-3.5 w-3.5" /> Poster
+													</a>
+												)}
 												{displayPub.doi && (
 													<a href={`https://doi.org/${displayPub.doi.replace(/^https?:\/\/doi\.org\//, '')}`} class="inline-flex items-center gap-1 px-2 py-1 bg-gray-100 text-gray-800 rounded hover:bg-gray-200" target="_blank" rel="noopener noreferrer">
 														<Icon name="mdi:link-variant" class="h-3.5 w-3.5" /> DOI

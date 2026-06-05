@@ -28,6 +28,7 @@ export interface Publication {
   url: string;
   pdfUrl?: string;
   slidesUrl?: string; // Presentation slides (e.g. conference talk deck)
+  posterUrl?: string; // Conference poster PDF
   codeUrl?: string;
   dataUrl?: string;
   
@@ -89,6 +90,7 @@ function adaptNotionPublication(p: any): Publication {
     url: p.url ?? "",
     pdfUrl: p.pdfUrl,
     slidesUrl: p.slidesUrl,
+    posterUrl: p.posterUrl,
     codeUrl: p.codeUrl,
     dataUrl: undefined,
     printPublication: p.printPublication,
@@ -193,6 +195,7 @@ const publicationsHardcoded: Publication[] = [
     arxivId: "2507.10789",
     url: "https://ieeexplore.ieee.org/document/11459272",
     pdfUrl: "https://arxiv.org/pdf/2507.10789",
+    posterUrl: "/posters/hipc-2025-rtx-blackwell.pdf",
     pages: "309-310",
     publisher: "IEEE",
     note: 'Poster published at the HiPC 2025 Workshops (HiPCW); the full paper is available as a preprint on <a class="cactus-link" href="https://arxiv.org/abs/2507.10789" target="_blank" rel="noopener noreferrer">arXiv</a>.',
