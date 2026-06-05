@@ -27,6 +27,7 @@ export interface Publication {
   arxivId?: string;
   url: string;
   pdfUrl?: string;
+  slidesUrl?: string; // Presentation slides (e.g. conference talk deck)
   codeUrl?: string;
   dataUrl?: string;
   
@@ -86,6 +87,7 @@ function adaptNotionPublication(p: any): Publication {
     arxivId: p.arxivId,
     url: p.url ?? "",
     pdfUrl: p.pdfUrl,
+    slidesUrl: p.slidesUrl,
     codeUrl: p.codeUrl,
     dataUrl: undefined,
     printPublication: p.printPublication,
@@ -142,16 +144,25 @@ const publicationsHardcoded: Publication[] = [
     title: "Dissecting the NVIDIA Blackwell Architecture with Microbenchmarks",
     shortTitle: "Blackwell Architecture Analysis",
     authors: ["Aaron Jarmusch", "Nathan Graddon", "Sunita Chandrasekaran"],
-    year: 2025,
-    month: "July",
-    venue: "arXiv preprint",
-    venueShort: "arXiv",
-    type: "preprint",
-    status: "preprint",
+    year: 2026,
+    month: "May",
+    venue: "IEEE International Parallel and Distributed Processing Symposium (IPDPS 2026)",
+    venueShort: "IPDPS 2026",
+    type: "conference",
+    status: "accepted",
     doi: "10.48550/arXiv.2507.10789",
     arxivId: "2507.10789",
     url: "https://doi.org/10.48550/arXiv.2507.10789",
     pdfUrl: "https://arxiv.org/pdf/2507.10789",
+    slidesUrl: "/slides/blackwell-ipdps-2026.pdf",
+    // Accepted & presented at IPDPS 2026 (New Orleans, May 25–29, 2026). The IEEE Xplore
+    // proceedings are not published yet — once they are, fill in doi/url/pages on
+    // printPublication below; until then the page falls back to the arXiv preprint links.
+    printPublication: {
+      venue: "IEEE International Parallel and Distributed Processing Symposium (IPDPS 2026)",
+      year: 2026,
+      month: "May"
+    },
     preprintPublication: {
       venue: "arXiv preprint",
       arxivId: "2507.10789",
