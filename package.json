@@ -12,7 +12,7 @@
 	},
 	"dependencies": {
 		"@astrojs/mdx": "^4.2.6",
-		"@astrojs/rss": "4.0.18",
+		"@astrojs/rss": "4.0.19",
 		"@astrojs/sitemap": "3.7.2",
 		"@astrojs/tailwind": "^5.1.5",
 		"@iconify-json/ri": "^1.2.5",
