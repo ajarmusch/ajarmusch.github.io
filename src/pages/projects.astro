@@ -12,6 +12,12 @@ const meta = {
 // Quant-framed metric overlays for each project. Keyed by project id.
 // These emphasize *what was measured / shipped*, not methodology.
 const projectMetrics: Record<string, { label: string; value: string }[]> = {
+	"ring-attention-openfold": [
+		{ value: "8,525 residues", label: "full-length NEBU_HUMAN prediction" },
+		{ value: "18.8 GiB", label: "peak memory with ring attention" },
+		{ value: "OOM → completes", label: "vs. baseline OpenFold attention" },
+		{ value: "LLNL '26", label: "summer internship poster" },
+	],
 	"openacc-vv": [
 		{ value: "OpenACC 3.0+", label: "spec coverage" },
 		{ value: "4 vendors", label: "NVIDIA HPC SDK, GCC, Clang/LLVM, Cray" },

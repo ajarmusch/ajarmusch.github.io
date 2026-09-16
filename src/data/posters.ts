@@ -1,6 +1,11 @@
 // src/data/posters.ts
 export const postersTech: { desc: string; href: string; title: string }[] = [
   {
+    desc: "Lawrence Livermore National Laboratory 2026",
+    href: "/posters/llnl-2026-ring-attention-openfold.pdf",
+    title: "Ring Attention for Long-Context Protein Structure Prediction"
+  },
+  {
     desc: "DARWIN Symposium 2024",
     href: "/posters/DARWIN_24.pdf",
     title: "LLM4VV: Developing LLM-Driven Testsuite for Compiler Validation"

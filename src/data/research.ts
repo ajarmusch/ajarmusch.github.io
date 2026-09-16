@@ -51,6 +51,21 @@ const researchProjectsFromJson: ResearchProject[] = (projectsFromNotion as any[]
 // Hardcoded fallback list — used when projects.json is empty.
 const researchProjectsHardcoded: ResearchProject[] = [
   {
+    id: "ring-attention-openfold",
+    title: "Ring Attention for Long-Context Protein Structure Prediction",
+    description: "Summer 2026 work at Lawrence Livermore National Laboratory with Tal Ben-Nun and Brian Van Essen. Integrated ring attention into OpenFold, splitting long-sequence attention across a ring of GPUs so no single device holds the full attention matrix, with a Triton kernel implementation. This made full-length structure prediction of Human Nebulin (NEBU_HUMAN, 8,525 residues) possible where baseline OpenFold runs out of memory.",
+    status: "Research Phase",
+    technologies: ["OpenFold", "Ring Attention", "Triton", "PyTorch", "Multi-GPU", "Protein Structure Prediction"],
+    links: [
+      {
+        type: "paper",
+        url: "/posters/llnl-2026-ring-attention-openfold.pdf",
+        label: "Poster (PDF)"
+      }
+    ],
+    category: "GPU Computing"
+  },
+  {
     id: "openacc-vv",
     title: "OpenACC Validation and Verification (V&V) Testsuite",
     description: "Leading the development of a comprehensive validation and verification testsuite for the OpenACC Programming Model. This project ensures compiler compliance and reliability across diverse GPU architectures, supporting the broader HPC community.",
