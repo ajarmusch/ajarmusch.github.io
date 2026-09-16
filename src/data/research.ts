@@ -21,6 +21,7 @@ export interface ResearchProject {
     label: string;
   }[];
   logo?: string;
+  photo?: { src: string; alt: string; caption?: string };
   category: "GPU Computing" | "HPC Systems" | "AI-Driven Testing" | "Compiler Validation";
 }
 
@@ -40,6 +41,7 @@ function adaptNotionProject(p: any): ResearchProject {
       label: l.label,
     })),
     logo: p.logo,
+    photo: p.photo,
     category: (p.category ?? "GPU Computing") as ResearchProject["category"],
   };
 }
@@ -63,6 +65,11 @@ const researchProjectsHardcoded: ResearchProject[] = [
         label: "Poster (PDF)"
       }
     ],
+    photo: {
+      src: "/projects/llnl-2026-ring-attention-poster-photo.jpg",
+      alt: "Aaron Jarmusch standing next to his poster, Ring Attention for Long-Context Protein Structure Prediction",
+      caption: "Presenting the poster, Summer 2026"
+    },
     category: "GPU Computing"
   },
   {

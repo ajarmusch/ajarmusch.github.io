@@ -156,6 +156,17 @@ function pubsFor(projectId: string) {
 
 								<p class="text-sm sm:text-base mb-4">{project.description}</p>
 
+								{project.photo && (
+									<figure class="mb-4">
+										<a href={project.photo.src} target="_blank" rel="noopener noreferrer">
+											<img src={project.photo.src} alt={project.photo.alt} loading="lazy" class="w-full max-w-xs rounded shadow-sm" />
+										</a>
+										{project.photo.caption && (
+											<figcaption class="text-xs text-gray-600 dark:text-gray-400 mt-1">{project.photo.caption}</figcaption>
+										)}
+									</figure>
+								)}
+
 								{metrics.length > 0 && (
 									<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
 										{metrics.map((m) => (
